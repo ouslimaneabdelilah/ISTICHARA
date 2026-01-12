@@ -1,0 +1,17 @@
+{
+    "name": "youcode/backend",
+    "autoload": {
+        "psr-4": {
+            "app\\": "app//"
+        }
+    },
+    "authors": [
+        {
+            "name": "ouslimaneabdelilah",
+            "email": "abdelilah.ouslimane@gmail.com"
+        }
+    ],
+    "require": {
+        "doctrine/orm": "^3.6"
+    }
+}
