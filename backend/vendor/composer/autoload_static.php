@@ -17,10 +17,6 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
     );
 
     public static $prefixLengthsPsr4 = array (
-        'a' =>
-        array (
-            'app\\' => 4,
-        ),
         'S' =>
         array (
             'Symfony\\Polyfill\\Php84\\' => 23,
@@ -29,9 +25,11 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
             'Symfony\\Polyfill\\Intl\\Grapheme\\' => 31,
             'Symfony\\Polyfill\\Ctype\\' => 23,
             'Symfony\\Contracts\\Service\\' => 26,
+            'Symfony\\Contracts\\Cache\\' => 24,
             'Symfony\\Component\\VarExporter\\' => 30,
             'Symfony\\Component\\String\\' => 25,
             'Symfony\\Component\\Console\\' => 26,
+            'Symfony\\Component\\Cache\\' => 24,
         ),
         'P' =>
         array (
@@ -51,13 +49,13 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
             'Doctrine\\Common\\Collections\\' => 28,
             'Doctrine\\Common\\' => 16,
         ),
+        'A' =>
+        array (
+            'App\\' => 4,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'app\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/app',
-        ),
         'Symfony\\Polyfill\\Php84\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php84',
@@ -82,6 +80,10 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
+        'Symfony\\Contracts\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/cache-contracts',
+        ),
         'Symfony\\Component\\VarExporter\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-exporter',
@@ -93,6 +95,10 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
         'Symfony\\Component\\Console\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
+        ),
+        'Symfony\\Component\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/cache',
         ),
         'Psr\\Log\\' =>
         array (
@@ -142,6 +148,10 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
         array (
             0 => __DIR__ . '/..' . '/doctrine/event-manager/src',
         ),
+        'App\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app',
+        ),
     );
 
     public static $classMap = array (
@@ -149,6 +159,7 @@ class ComposerStaticInit52683eae6f6b569e4bb754d6cdda6e72
         'Deprecated' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Deprecated.php',
         'Normalizer' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/Resources/stubs/Normalizer.php',
         'ReflectionConstant' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/ReflectionConstant.php',
+        '©' => __DIR__ . '/..' . '/symfony/cache/Traits/ValueWrapper.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
