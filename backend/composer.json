@@ -2,7 +2,7 @@
     "name": "youcode/backend",
     "autoload": {
         "psr-4": {
-            "app\\": "app//"
+            "App\\": "app/"
         }
     },
     "authors": [
@@ -12,6 +12,9 @@
         }
     ],
     "require": {
-        "doctrine/orm": "^3.6"
+        "doctrine/orm": "*",
+        "doctrine/dbal": "^4.4",
+        "symfony/cache": "^7.4",
+        "monolog/monolog": "*"
     }
 }
