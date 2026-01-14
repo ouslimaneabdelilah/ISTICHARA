@@ -17,7 +17,7 @@ abstract class Personne{
         $this->name = $name;
     }
     public function getName(){
-        return $this->id;
+        return $this->name;
     }
     public function setVilleId(int $ville_id){
         $this->ville_id = $ville_id;

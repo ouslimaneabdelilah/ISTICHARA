@@ -4,7 +4,7 @@ use App\Core\Http\Request;
 use App\Core\Http\Response;
 
 class AdminMidleware implements MiddlewareInterface{
-    public function hanle(Request $request)
+    public function handle(Request $request)
     {
         if(session_status() === PHP_SESSION_NONE){
             session_start();
