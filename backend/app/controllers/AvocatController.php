@@ -24,9 +24,9 @@ class AvocatController
             return [
                 'id' => $avocat->getId(),
                 'name' => $avocat->getName(),
-                'experience' => $avocat->getAnneDesExperience(), // Changed from getExperience to match model
+                'experience' => $avocat->getAnneDesExperience(),
                 'specialite' => $avocat->getSpecialite(),
-                'consultation_en_ligne' => $avocat->isConsultationEnLigne(), // Changed from getConsultationEnLigne if bool getter
+                'consultation_en_ligne' => $avocat->isConsultationEnLigne(),
                 'ville' => $avocat->getVille() ? $avocat->getVille()->getName() : null
             ];
         }, $avocats);

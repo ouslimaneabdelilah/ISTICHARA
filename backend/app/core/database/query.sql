@@ -1,7 +1,7 @@
 CREATE TABLE Avocats(
 id int AUTO_INCREMENT PRIMARY KEY,
     name varchar(50) not null,
-    specilite ENUM("Droit pénal", "civil", "famille", "affaires"),
+    specialite ENUM("Droit pénal", "civil", "famille", "affaires"),
     anne_des_experience int NOT NULL,
     consultation_en_ligne bool DEFAULT true,
     id_ville int,
