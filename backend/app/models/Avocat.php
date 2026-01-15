@@ -1,26 +1,37 @@
 <?php
-namespace App\Models;
-class Avocat extends Personne{
-    private ?string $specialite = null;
-    private ?bool $consultation_en_ligne = true;
-    public function __construct(?int $id = null, ?string $name = null, ?int $ville_id = null,?string $specialite = null, ?bool $consultation_en_ligne = null)
-    {
-        parent::__construct($id, $name, $ville_id);
-        $this->specialite = $specialite;
-        $this->consultation_en_ligne  = $consultation_en_ligne;
-    }
 
-    public function setSpecialite(string $specialite){
-        $this->specialite = $specialite;
-    }
-    public function getSpecialite(){
+namespace App\Models;
+
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'avocats')]
+class Avocat extends Personne
+{
+    #[ORM\Column(type: 'string', columnDefinition: "ENUM('Droit pénal', 'civil', 'famille', 'affaires')")]
+    private string $specialite;
+
+    #[ORM\ManyToOne(targetEntity: Ville::class, inversedBy: 'avocats')]
+    #[ORM\JoinColumn(name: 'id_ville', referencedColumnName: 'id', onDelete: 'SET NULL')]
+    private ?Ville $ville = null;
+
+    public function getSpecialite(): string
+    {
         return $this->specialite;
     }
-    public function setConsultationEnLigne(string $consultation_en_ligne){
-        $this->consultation_en_ligne = $consultation_en_ligne;
+    public function setSpecialite(string $specialite): self
+    {
+        $this->specialite = $specialite;
+        return $this;
     }
-    public function getConsultationEnLigne(){
-        return $this->consultation_en_ligne;
+    public function getVille(): ?Ville
+    {
+        return $this->ville;
     }
-
+    public function setVille(?Ville $ville): self
+    {
+        $this->ville = $ville;
+        return $this;
+    }
 }

@@ -1,17 +1,21 @@
 <?php
-namespace App\Core;
+
+namespace App\Core\Exception;
 
 use Throwable;
 use Psr\Log\LoggerInterface;
 
-class ExceptionHandler {
+class ExceptionHandler
+{
     private static LoggerInterface $logger;
 
-    public static function init(LoggerInterface $logger) {
+    public static function init(LoggerInterface $logger)
+    {
         self::$logger = $logger;
     }
 
-    public static function handle(Throwable $exception) {
+    public static function handle(Throwable $exception)
+    {
         self::$logger->error($exception->getMessage(), [
             'file' => $exception->getFile(),
             'line' => $exception->getLine(),
