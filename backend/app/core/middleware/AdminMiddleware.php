@@ -26,7 +26,7 @@ class AdminMiddleware implements MiddlewareInterface
             exit;
         }
 
-        // Check if role is admin
+
         if (!isset($payload->role) || strtoupper($payload->role) !== 'ADMIN') {
             Response::json(['error' => '403 Forbidden - Admin only'], 403);
             exit;
