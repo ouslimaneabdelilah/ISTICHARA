@@ -16,20 +16,37 @@ class HuissierController
     public function __construct(private HuissierService $service) {}
 
     #[Route('huissiers', 'get')]
-    public function index()
+    public function index(Request $request)
     {
-        $huissiers = $this->service->getAll();
+        $params = $request->getQueryParams();
+        $page = isset($params['page']) ? (int)$params['page'] : 1;
+        $limit = isset($params['limit']) ? (int)$params['limit'] : 10;
 
-        $data = array_map(function ($h) {
-            return [
+        $paginator = $this->service->filter($params, $page, $limit);
+
+        $data = [];
+        foreach ($paginator as $h) {
+            $data[] = [
                 'id' => $h->getId(),
                 'name' => $h->getName(),
-                'type_actes' => $h->getTypesActes(), // Changed to match model getter
+                'type_actes' => $h->getTypesActes(),
+                'experience' => $h->getAnneDesExperience(),
                 'ville' => $h->getVille() ? $h->getVille()->getName() : null
             ];
-        }, $huissiers);
+        }
 
-        return Response::json($data);
+        return Response::json([
+            'data' => $data,
+            'total' => count($paginator),
+            'pages' => ceil(count($paginator) / $limit),
+            'current_page' => $page
+        ]);
+    }
+
+    #[Route('huissiers/stats', 'get', [AdminMiddleware::class])]
+    public function stats()
+    {
+        return Response::json($this->service->getStats());
     }
 
     #[Route('huissiers', 'post', [AdminMiddleware::class])]
@@ -39,7 +56,7 @@ class HuissierController
 
         $errors = ValidatorService::validate($data, [
             'name' => 'required',
-            'types_actes' => 'required' // Changed 'type_actes' to 'types_actes' to match common sense (db col is types_actes), check request payload
+            'types_actes' => 'required'
         ]);
 
         if (!empty($errors)) {
