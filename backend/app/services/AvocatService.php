@@ -4,16 +4,12 @@ namespace App\Services;
 
 use App\Repositories\AvocatRepository;
 use App\Models\Avocat;
-use App\Core\Helpers\Validator;
+
 
 class AvocatService
 {
-    private AvocatRepository $repository;
 
-    public function __construct()
-    {
-        $this->repository = new AvocatRepository();
-    }
+    public function __construct(private AvocatRepository $repository) {}
 
     public function getAll(): array
     {
@@ -62,7 +58,7 @@ class AvocatService
     {
         $avocat = new Avocat();
         $avocat->setName($data['name']);
-        $avocat->setSpecialite($data['specialite'] ?? 'civil'); // Default or required
+        $avocat->setSpecialite($data['specialite'] ?? 'civil');
         $avocat->setConsultationEnLigne(isset($data['consultation_en_ligne']) ? (bool)$data['consultation_en_ligne'] : false);
         $avocat->setAnneDesExperience($data['experience'] ?? 0);
 
@@ -77,8 +73,24 @@ class AvocatService
         $this->repository->save($avocat);
     }
 
-    public function filter(array $criteria): array
+    public function filter(array $criteria, int $page = 1, int $limit = 10)
     {
-        return $this->repository->filter($criteria);
+        return $this->repository->filter($criteria, $page, $limit);
+    }
+
+    public function getStats()
+    {
+        return [
+            'count' => $this->repository->count(),
+            'by_ville' => $this->repository->countByVille(),
+            'top_experience' => array_map(function ($avocat) {
+                return [
+                    'id' => $avocat->getId(),
+                    'name' => $avocat->getName(),
+                    'specialite' => $avocat->getSpecialite(),
+                    'experience' => $avocat->getAnneDesExperience(),
+                ];
+            }, $this->repository->findTopByExperience())
+        ];
     }
 }

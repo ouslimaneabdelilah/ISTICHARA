@@ -7,12 +7,7 @@ use App\Models\Huissier;
 
 class HuissierService
 {
-    private HuissierRepository $repository;
-
-    public function __construct()
-    {
-        $this->repository = new HuissierRepository();
-    }
+    public function __construct(private HuissierRepository $repository) {}
 
     public function getAll(): array
     {
@@ -58,7 +53,7 @@ class HuissierService
     {
         $huissier = new Huissier();
         $huissier->setName($data['name']);
-        // types_actes ENUM('signification', 'exécution', 'constats')
+
         $huissier->setTypesActes($data['types_actes'] ?? 'signification');
         $huissier->setAnneDesExperience($data['experience'] ?? 0);
         $huissier->setConsultationEnLigne(isset($data['consultation_en_ligne']) ? (bool)$data['consultation_en_ligne'] : false);
@@ -72,5 +67,17 @@ class HuissierService
         }
 
         $this->repository->save($huissier);
+    }
+    public function filter(array $criteria, int $page = 1, int $limit = 10)
+    {
+        return $this->repository->filter($criteria, $page, $limit);
+    }
+
+    public function getStats()
+    {
+        return [
+            'count' => $this->repository->count(),
+            'by_ville' => $this->repository->countByVille()
+        ];
     }
 }
