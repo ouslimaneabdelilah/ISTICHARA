@@ -41,7 +41,7 @@ class AvocatRepository
         $this->entityManager->flush();
     }
 
-    public function filter(array $criteria)
+    public function filter(array $criteria, int $page = 1, int $limit = 10)
     {
         $qb = $this->repository->createQueryBuilder('a');
 
@@ -60,6 +60,35 @@ class AvocatRepository
                 ->setParameter('ville_id', $criteria['ville_id']);
         }
 
+        if (!empty($criteria['experience'])) {
+            $qb->andWhere('a.anne_des_experience >= :experience')
+                ->setParameter('experience', (int)$criteria['experience']);
+        }
+
+        if ($page < 1) $page = 1;
+        $qb->setFirstResult(($page - 1) * $limit)
+            ->setMaxResults($limit);
+
+        return new \Doctrine\ORM\Tools\Pagination\Paginator($qb);
+    }
+
+    public function count()
+    {
+        return $this->repository->count([]);
+    }
+
+    public function countByVille()
+    {
+        $qb = $this->repository->createQueryBuilder('a')
+            ->select('v.name as ville, COUNT(a.id) as count')
+            ->leftJoin('a.ville', 'v')
+            ->groupBy('v.name');
+
         return $qb->getQuery()->getResult();
+    }
+
+    public function findTopByExperience(int $limit = 3)
+    {
+        return $this->repository->findBy([], ['anne_des_experience' => 'DESC'], $limit);
     }
 }
