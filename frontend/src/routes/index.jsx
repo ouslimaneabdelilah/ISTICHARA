@@ -3,9 +3,9 @@ import Login from "../pages/Login";
 import Home from "../pages/Home";
 import AdminLayout from "../layouts/AdminLayout";
 import AvocatList from "../pages/admin/avocats/AvocatList";
-import AvocatForm from "../pages/admin/avocats/AvocatForm";
 import HuissierList from "../pages/admin/huissiers/HuissierList";
-import HuissierForm from "../pages/admin/huissiers/HuissierForm";
+import Statistics from "../pages/admin/Statistics";
+import ProfessionalForm from "../pages/admin/ProfessionalForm";
 import { ProtectedRoute } from "../components/ProtectedRoute";
 
 export const router = createBrowserRouter([
@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Navigate to="/dashboard/avocats" replace />,
+            element: <Statistics />,
           },
           {
             path: "avocats",
@@ -34,11 +34,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "avocats/create",
-            element: <AvocatForm />,
+            element: <ProfessionalForm />,
           },
           {
             path: "avocats/edit/:id",
-            element: <AvocatForm />,
+            element: <ProfessionalForm />,
           },
           {
             path: "huissiers",
@@ -46,11 +46,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "huissiers/create",
-            element: <HuissierForm />,
+            element: <ProfessionalForm />,
           },
           {
             path: "huissiers/edit/:id",
-            element: <HuissierForm />,
+            element: <ProfessionalForm />,
           },
         ],
       },
