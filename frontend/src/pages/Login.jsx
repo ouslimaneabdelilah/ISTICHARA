@@ -3,7 +3,6 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "../components/ui/alert";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Lock, Mail, Loader2, AlertCircle } from "lucide-react";
 import { AuthService } from "../services/auth.service";
 
@@ -33,32 +32,26 @@ export default function Login() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
+
       <div className="hidden lg:flex flex-col justify-center items-center bg-primary text-primary-foreground p-12 relative overflow-hidden">
         <div className="z-10 text-center space-y-6 max-w-lg">
-          <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.8 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000">
              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl mb-4">Welcome to Istichara</h1>
              <p className="text-lg opacity-90">
                Your professional consultation platform. Connect with experts and manage your appointments seamlessly.
              </p>
-          </motion.div>
+          </div>
         </div>
         
+
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white rounded-full blur-3xl opacity-30"></div>
         </div>
       </div>
 
+
       <div className="flex items-center justify-center p-8 bg-background">
-        <motion.div 
-          className="w-full max-w-md space-y-8"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-right-8 duration-700">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight">Sign in to your account</h2>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -130,7 +123,7 @@ export default function Login() {
              and{" "}
              <a href="#" className="underline hover:text-primary">Privacy Policy</a>.
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

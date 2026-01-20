@@ -7,29 +7,32 @@ use App\Core\Http\Request;
 use App\Core\Http\Response;
 use App\Core\Router\Attributes\Route;
 use App\Models\Ville;
-use App\Core\Middleware\AuthMiddleware;
+use App\Core\Middleware\AdminMiddleware;
 use Doctrine\ORM\EntityManager;
 
 class VilleController
 {
 
-    public function __construct(private EntityManager $entityManager)
+    private EntityManager $entityManager;
+
+    public function __construct()
     {
+        $this->entityManager = Database::getEntityManager();
     }
 
-    #[Route('cities', 'get')]
+    #[Route('villes', 'get')]
     public function index()
     {
-        $cities = $this->entityManager->getRepository(Ville::class)->findAll();
+        $villes = $this->entityManager->getRepository(Ville::class)->findAll();
         $data = array_map(fn(Ville $ville) => [
             'id' => $ville->getId(),
             'name' => $ville->getName()
-        ], $cities);
+        ], $villes);
 
         return Response::json($data);
     }
 
-    #[Route('cities', 'post', [AuthMiddleware::class])]
+    #[Route('villes', 'post', [AdminMiddleware::class])]
     public function store(Request $request)
     {
         $data = $request->getBody();
@@ -44,7 +47,7 @@ class VilleController
         return Response::json(['id' => $ville->getId(), 'name' => $ville->getName()], 201);
     }
 
-    #[Route('cities/{id}', 'get')]
+    #[Route('villes/{id}', 'get')]
     public function show(int $id)
     {
         $ville = $this->entityManager->find(Ville::class, $id);
@@ -54,7 +57,7 @@ class VilleController
         return Response::json(['id' => $ville->getId(), 'name' => $ville->getName()]);
     }
 
-    #[Route('cities/{id}', 'put', [AuthMiddleware::class])]
+    #[Route('villes/{id}', 'put', [AdminMiddleware::class])]
     public function update(Request $request, int $id)
     {
         $ville = $this->entityManager->find(Ville::class, $id);
@@ -71,7 +74,7 @@ class VilleController
         return Response::json(['id' => $ville->getId(), 'name' => $ville->getName()]);
     }
 
-    #[Route('cities/{id}', 'delete', [AuthMiddleware::class])]
+    #[Route('villes/{id}', 'delete', [AdminMiddleware::class])]
     public function destroy(int $id)
     {
         $ville = $this->entityManager->find(Ville::class, $id);

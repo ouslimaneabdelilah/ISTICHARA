@@ -18,10 +18,14 @@ class AvocatController
     public function index(Request $request)
     {
         $params = $request->getQueryParams();
-        $avocats = $this->service->filter($params);
+        $page = isset($params['page']) ? (int)$params['page'] : 1;
+        $limit = isset($params['limit']) ? (int)$params['limit'] : 10;
 
-        $data = array_map(function ($avocat) {
-            return [
+        $paginator = $this->service->filter($params, $page, $limit);
+
+        $data = [];
+        foreach ($paginator as $avocat) {
+            $data[] = [
                 'id' => $avocat->getId(),
                 'name' => $avocat->getName(),
                 'experience' => $avocat->getAnneDesExperience(),
@@ -29,9 +33,20 @@ class AvocatController
                 'consultation_en_ligne' => $avocat->isConsultationEnLigne(),
                 'ville' => $avocat->getVille() ? $avocat->getVille()->getName() : null
             ];
-        }, $avocats);
+        }
 
-        return Response::json($data);
+        return Response::json([
+            'data' => $data,
+            'total' => count($paginator),
+            'pages' => ceil(count($paginator) / $limit),
+            'current_page' => $page
+        ]);
+    }
+
+    #[Route('avocats/stats', 'get', [AdminMiddleware::class])]
+    public function stats()
+    {
+        return Response::json($this->service->getStats());
     }
 
     #[Route('avocats', 'post', [AdminMiddleware::class])]
